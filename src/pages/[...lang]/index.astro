@@ -1,0 +1,85 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCards from '../../components/ProjectCards.astro';
+import GroupsChart from '../../components/GroupsChart.astro';
+import Tiles from '../../components/Tiles.astro';
+import { getPage, getProjects, slugOf } from '../../content';
+import { href, langPaths, t } from '../../i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const s = t[lang];
+const featured = 'customer-clustering';
+const home = (await getPage('home', lang)).data;
+const about = (await getPage('about', lang)).data;
+const more = (await getProjects(lang)).filter((p) => slugOf(p.id) !== featured);
+const repo = 'https://github.com/arhapsari/Customer-Clustering-Assignment';
+---
+<Base lang={lang} title={s.homeTitle} description={s.homeDescription}>
+  <div class="wrap sections" id="work">
+    <section class="split hero">
+      <div class="intro">
+        <h1>{home.question}</h1>
+        <p class="lead">{home.lead}</p>
+        <div class="actions">
+          <a class="btn" href={href(lang, `projects/${featured}/`)}>{s.read}</a>
+          <a class="btn secondary" href={repo}>{s.code}</a>
+        </div>
+      </div>
+      <figure>
+        <Tiles label={s.tilesAlt} />
+        <figcaption>{home.caption}</figcaption>
+      </figure>
+    </section>
+
+    <section class="stack">
+      <h2>{home.groupsTitle}</h2>
+      <div class="cards">
+        {home.cards.map((c, i) => (
+          <article class:list={['card', i === 0 && 'brand']}>
+            <h3>{c.title}</h3>
+            {c.figure && <p class="figure">{c.figure}</p>}
+            <p>{c.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="split">
+      <div class="text">
+        <h2>{home.chartTitle}</h2>
+        <p>{home.chartText}</p>
+      </div>
+      <div class="card chart"><GroupsChart lang={lang} names={[home.cards[0].title, home.cards[1].title]} /></div>
+    </section>
+
+    {more.length > 0 && (
+      <section class="stack">
+        <h2>{s.moreProjects}</h2>
+        <ProjectCards lang={lang} projects={more} heading="h3" />
+      </section>
+    )}
+
+    {about.short && (
+      <section class="stack">
+        <h2>{about.title}</h2>
+        <p class="lead">{about.short}</p>
+        <a class="btn text" href={href(lang, 'about/')}>{s.moreAbout}</a>
+      </section>
+    )}
+  </div>
+</Base>
+
+<style>
+  .sections { display: grid; gap: var(--space-12); padding-block: var(--space-8) var(--space-12); }
+  .split { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+  .intro { flex: 1 1 380px; min-width: 0; display: grid; justify-items: start; gap: var(--space-6); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .hero figure { flex: 1.2 1 440px; min-width: 0; }
+  figcaption { margin-top: var(--space-3); font: 450 13px/18px var(--font-text); color: var(--ink-muted); }
+  .stack { display: grid; justify-items: start; gap: var(--space-6); }
+  .cards { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: var(--space-6); }
+  .text { flex: 1 1 280px; min-width: 0; display: grid; gap: var(--space-4); }
+  .text p { color: var(--ink-muted); max-width: 44ch; }
+  .chart { flex: 1.8 1 480px; }
+  @media (max-width: 480px) { .hero figure, .chart { flex-basis: 100%; } .chart { padding: var(--space-4); } }
+</style>

@@ -1,0 +1,50 @@
+---
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+// Average silhouette score for 2 to 10 clusters, from the intermediate notebook.
+const scores = [0.2921, 0.2351, 0.2439, 0.2569, 0.2636, 0.2683, 0.2765, 0.3058, 0.3083];
+const y = (v: number) => 250 - ((v - 0.2) / 0.12) * 200;
+const points = scores.map((v, i) => ({ k: i + 2, x: 50 + i * 58, y: y(v), v }));
+const fmt = (v: number, d: number) => v.toLocaleString(lang, { minimumFractionDigits: d, maximumFractionDigits: d });
+const first = points[0], last = points[points.length - 1];
+---
+<figure>
+  <figcaption>{s.chartTitle}</figcaption>
+  <svg viewBox="-10 0 560 320" role="img" aria-label={s.chartAlt}>
+    {[0.2, 0.25, 0.3].map((v) => (
+      <>
+        <line class="grid" x1="50" x2="514" y1={y(v)} y2={y(v)} />
+        <text x="40" y={y(v) + 6} text-anchor="end">{fmt(v, 2)}</text>
+      </>
+    ))}
+    <polyline points={points.map((p) => `${p.x},${p.y}`).join(' ')} />
+    {points.map((p) => (
+      <>
+        <text x={p.x} y="284" text-anchor="middle">{p.k}</text>
+        <circle class="hit" cx={p.x} cy={p.y} r="22"><title>{`${p.k}: ${fmt(p.v, 3)}`}</title></circle>
+      </>
+    ))}
+    <circle class="key" cx={first.x} cy={first.y} r="8" />
+    <circle cx={last.x} cy={last.y} r="8" />
+    <text class="note" x="66" y="66">{s.chose}</text>
+    <text class="note" x="514" y="40" text-anchor="end">{s.higher}</text>
+    <text x="282" y="312" text-anchor="middle">{s.axis}</text>
+  </svg>
+</figure>
+
+<style>
+  figure { width: 100%; container-type: inline-size; }
+  figcaption { font: 650 18px/26px var(--font-text); margin-bottom: var(--space-3); }
+  svg { display: block; width: 100%; height: auto; font-family: var(--font-text); }
+  text { font-size: 15px; fill: var(--ink-muted); }
+  .note { font-size: 16px; font-weight: 650; fill: var(--ink); }
+  .grid { stroke: var(--line); }
+  polyline { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+  circle { fill: var(--ink); pointer-events: none; }
+  .key { fill: var(--aqua-splash); stroke: var(--ink); stroke-width: 2.5; }
+  .hit { fill: transparent; pointer-events: all; }
+  /* Keeps labels at 13px or more when the chart is drawn small. */
+  @container (max-width: 520px) { text, .note { font-size: 23px; } }
+</style>

@@ -1,0 +1,62 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import SilhouetteChart from '../../../components/SilhouetteChart.astro';
+import { getProjects, slugOf } from '../../../content';
+import { langs, site, t } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const all = await Promise.all(langs.map(async (lang) => ({ lang, projects: await getProjects(lang) })));
+  return all.flatMap(({ lang, projects }) => projects.map((project) => {
+    const slug = slugOf(project.id);
+    const translated = all.every((l) => l.projects.some((p) => slugOf(p.id) === slug));
+    return { params: { lang: lang === 'en' ? undefined : lang, slug }, props: { project, lang, slug, translated } };
+  }));
+}
+const { project, lang, slug, translated } = Astro.props;
+const s = t[lang];
+const d = project.data;
+const { Content } = await render(project);
+---
+<Base lang={lang} title={`${d.title} | ${site.name}`} description={d.summary} path={`projects/${slug}/`} translated={translated}>
+  <article>
+    <div class="wrap page top">
+      <span class="badge">{s[d.type]}</span>
+      <h1>{d.title}</h1>
+      <p class="lead">{d.summary}</p>
+    </div>
+    <div class="wrap body">
+      <aside>
+        <dl>
+          <div><dt>{s.context}</dt><dd>{d.context}, {d.year}</dd></div>
+          <div><dt>{s.tools}</dt><dd>{d.tools.map((tool, i) => <><span class="nowrap">{tool}{i < d.tools.length - 1 && ','}</span>{' '}</>)}</dd></div>
+        </dl>
+        {d.live && <a class="tap" href={d.live}>{s.live}</a>}
+        {d.repo && <a class="tap" href={d.repo}>{s.code}</a>}
+      </aside>
+      <div class="main">
+        {d.noticeTitle && (
+          <div class="notice">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" /><path d="M10 9.5V14M10 6v.1" /></svg>
+            <div><b>{d.noticeTitle}</b>{d.noticeText}</div>
+          </div>
+        )}
+        {d.chart === 'silhouette' && <SilhouetteChart lang={lang} />}
+        <div class="prose"><Content /></div>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .top { padding-top: var(--space-8); gap: var(--space-4); }
+  .top h1 { max-width: 14em; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding-block: var(--space-8) var(--space-12); }
+  .main { display: grid; grid-template-columns: minmax(0, 70ch); gap: var(--space-8); }
+  aside { font-size: 15px; line-height: 20px; }
+  dl { display: grid; gap: var(--space-4); margin-bottom: var(--space-3); }
+  dt { font-weight: 600; }
+  .nowrap { white-space: nowrap; }
+  dd { color: var(--ink-muted); }
+  @media (min-width: 900px) { .body { grid-template-columns: 240px minmax(0, 1fr); gap: var(--space-12); } }
+</style>

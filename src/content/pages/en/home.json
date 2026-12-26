@@ -1,0 +1,24 @@
+{
+  "question": "How many kinds of customer are there?",
+  "lead": "In 2022 I sorted 5,422 mutual fund investors into two groups. Here is what I found, and what I would do differently now.",
+  "caption": "Each tile is about 100 customers: navy for investment newbies, pearl for established earners.",
+  "chartTitle": "Who is in each group",
+  "chartText": "Age, job and income set the two groups apart. I also used all three to form the groups, so the chart describes them but does not prove that two is the right number. The case study covers that.",
+  "groupsTitle": "What I found",
+  "cards": [
+    {
+      "title": "Investment newbies",
+      "figure": "3,397",
+      "text": "Mostly students, mostly in their twenties, and most with income below Rp 10 million."
+    },
+    {
+      "title": "Established earners",
+      "figure": "2,025",
+      "text": "Most often private-sector employees in their thirties, with income of Rp 50–⁠100 million."
+    },
+    {
+      "title": "What I would change",
+      "text": "Check every age label, scale the inputs before reading the bond model, and match each score to the right customer."
+    }
+  ]
+}

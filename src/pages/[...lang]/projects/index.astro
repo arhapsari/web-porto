@@ -1,0 +1,40 @@
+---
+// Joins the menu and search engines by itself once there are enough projects (see src/content.ts).
+import Base from '../../../layouts/Base.astro';
+import ProjectCards from '../../../components/ProjectCards.astro';
+import { getProjects, PROJECTS_PAGE_MIN } from '../../../content';
+import { langPaths, site, t } from '../../../i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const s = t[lang];
+const projects = await getProjects(lang);
+const types = [...new Set(projects.map((p) => p.data.type))];
+---
+<Base lang={lang} title={`${s.projects} | ${site.name}`} description={s.homeDescription} path="projects/" hidden={projects.length < PROJECTS_PAGE_MIN}>
+  <div class="band"><div class="wrap page">
+    <h1>{s.projects}</h1>
+    {types.length > 1 && (
+      <fieldset>
+        <legend>{s.filter}</legend>
+        {['all', ...types].map((v, i) => (
+          <label class="tap"><input type="radio" name="type" value={v} checked={i === 0} />{s[v as 'all' | 'analysis' | 'app']}</label>
+        ))}
+      </fieldset>
+    )}
+    <ProjectCards lang={lang} projects={projects} />
+  </div></div>
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLInputElement>('input[name="type"]').forEach((input) =>
+    input.addEventListener('change', () =>
+      document.querySelectorAll<HTMLElement>('li[data-type]').forEach((li) => {
+        li.hidden = input.value !== 'all' && li.dataset.type !== input.value;
+      })));
+</script>
+
+<style>
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--space-6); }
+  label { gap: var(--space-2); }
+  input { accent-color: var(--action); width: 20px; height: 20px; }
+</style>

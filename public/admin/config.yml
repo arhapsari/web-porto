@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.7.5/schema/sveltia-cms.json
+# Fields must match src/content.config.ts.
+backend:
+  name: github
+  repo: arhapsari/web-porto
+  branch: main
+
+media_folder: public/images
+public_folder: /images
+
+i18n:
+  structure: multiple_folders
+  locales: [en, id]
+  default_locale: en
+
+output:
+  omit_empty_optional_fields: true
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/content/projects
+    create: true
+    i18n: true
+    slug: '{{title}}'
+    summary: '{{title}} ({{year}})'
+    fields:
+      - { name: title, label: Title, widget: string, i18n: true }
+      - { name: summary, label: Summary, widget: text, i18n: true, hint: One or two sentences. Shown on cards and at the top of the case study. }
+      - name: type
+        label: Type
+        widget: select
+        i18n: duplicate
+        default: analysis
+        options:
+          - { label: Analysis, value: analysis }
+          - { label: Web app, value: app }
+      - { name: year, label: Year, widget: number, value_type: int, i18n: duplicate }
+      - { name: context, label: Context, widget: string, i18n: true, hint: For example "Course project" or "Personal project". }
+      - { name: tools, label: Tools, widget: list, i18n: duplicate, required: false, hint: Separate with commas. }
+      - { name: repo, label: Code link, widget: string, type: url, i18n: duplicate, required: false }
+      - { name: live, label: Live app link, widget: string, type: url, i18n: duplicate, required: false }
+      - name: chart
+        label: Built-in chart
+        widget: select
+        i18n: duplicate
+        required: false
+        hint: Only for the customer clustering project. Leave empty for others.
+        options:
+          - { label: Silhouette scores, value: silhouette }
+      - { name: order, label: Position, widget: number, value_type: int, i18n: duplicate, required: false, hint: Lower numbers come first. }
+      - { name: noticeTitle, label: Notice heading, widget: string, i18n: true, required: false, hint: Optional message above the case study. }
+      - { name: noticeText, label: Notice text, widget: string, i18n: true, required: false }
+      - { name: draft, label: Draft, widget: boolean, i18n: duplicate, default: false, required: false, hint: Drafts do not appear on the site. The files are still visible in the public GitHub repository. }
+      - { name: body, label: Case study, widget: markdown, i18n: true }
+
+  - name: pages
+    label: Pages
+    i18n: true
+    files:
+      - name: home
+        label: Home
+        file: src/content/pages/{{locale}}/home.json
+        i18n: true
+        fields:
+          - { name: question, label: Headline, widget: string, i18n: true }
+          - { name: lead, label: Introduction, widget: text, i18n: true }
+          - { name: caption, label: Picture caption, widget: string, i18n: true }
+          - { name: chartTitle, label: Chart heading, widget: string, i18n: true }
+          - { name: chartText, label: Chart text, widget: text, i18n: true }
+          - { name: groupsTitle, label: Cards heading, widget: string, i18n: true }
+          - name: cards
+            label: Cards
+            label_singular: Card
+            widget: list
+            i18n: true
+            min: 3
+            max: 3
+            summary: '{{title}}'
+            hint: Always three. The first card is aqua.
+            fields:
+              - { name: title, label: Title, widget: string, i18n: true }
+              - { name: figure, label: Key number, widget: string, i18n: true, required: false }
+              - { name: text, label: Text, widget: text, i18n: true }
+      - name: about
+        label: About
+        file: src/content/pages/{{locale}}/about.md
+        i18n: true
+        fields:
+          - { name: title, label: Title, widget: string, i18n: true }
+          - { name: short, label: Short text, widget: text, i18n: true, required: false, hint: Two or three sentences. About stays off the site in each language until this is filled in. }
+          - { name: body, label: More about you, widget: markdown, i18n: true, required: false }
+      - name: contact
+        label: Contact
+        file: src/content/pages/{{locale}}/contact.json
+        i18n: true
+        fields:
+          - { name: title, label: Title, widget: string, i18n: true }
+          - { name: text, label: Text, widget: text, i18n: true }
+      - name: settings
+        label: Profile links
+        file: src/content/settings.json
+        fields:
+          - { name: github, label: GitHub, widget: string, type: url }
+          - { name: linkedin, label: LinkedIn, widget: string, type: url, required: false, hint: Your full profile address. The link stays hidden while this is empty. }

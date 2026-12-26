@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { slugOf } from '../content';
+import { href, t, type Lang } from '../i18n';
+interface Props { lang: Lang; projects: CollectionEntry<'projects'>[]; heading?: 'h2' | 'h3' }
+const { lang, projects, heading: H = 'h2' } = Astro.props;
+---
+<ul>
+  {projects.map((p) => (
+    <li class="card" data-type={p.data.type}>
+      <H><a href={href(lang, `projects/${slugOf(p.id)}/`)}>{p.data.title}</a></H>
+      <p>{p.data.summary}</p>
+      <p class="meta"><span class="badge">{t[lang][p.data.type]}</span> {p.data.year}</p>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul { list-style: none; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--space-6); }
+  li[hidden] { display: none; }
+  .meta { margin-top: var(--space-4); font: 450 13px/18px var(--font-text); }
+</style>

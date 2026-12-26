@@ -1,0 +1,28 @@
+---
+// The Cover component's tile grid (40px pitch, 4px seam), with one tile for about 100 customers.
+interface Props { label: string }
+const { label } = Astro.props;
+const earners = [3, 3, 2, 2, 2, 2, 3, 3]; // 20 tiles, from the top of each column
+const newbies = [4, 4, 5, 5, 4, 4, 4, 4]; // 34 tiles, from the bottom
+const tiles = [
+  ...earners.flatMap((n, c) => Array.from({ length: n }, (_, r) => ({ c, r, kind: 'pearl' }))),
+  ...newbies.flatMap((n, c) => Array.from({ length: n }, (_, r) => ({ c, r: 7 - r, kind: 'deep' }))),
+];
+---
+<svg viewBox="0 0 480 320" role="img" aria-label={label}>
+  <rect class="aqua" width="320" height="320" />
+  <rect class="belize" x="320" width="160" height="200" />
+  <rect class="sun" x="320" y="200" width="80" height="120" />
+  <rect class="coral" x="400" y="200" width="80" height="120" />
+  {tiles.map((t) => <rect class={t.kind} x={t.c * 40 + 2} y={t.r * 40 + 2} width="36" height="36" rx="4" />)}
+</svg>
+
+<style>
+  svg { display: block; width: 100%; height: auto; }
+  .aqua { fill: var(--aqua-splash); }
+  .belize { fill: var(--sea-of-belize); }
+  .sun { fill: var(--summer-sun); }
+  .coral { fill: var(--coral-reef); }
+  .pearl { fill: var(--seed-pearl); }
+  .deep { fill: var(--galaxy-blue); }
+</style>

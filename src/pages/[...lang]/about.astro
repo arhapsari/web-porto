@@ -1,0 +1,18 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPage } from '../../content';
+import { langPaths, site, t } from '../../i18n';
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const s = t[lang];
+const page = await getPage('about', lang);
+const { Content } = await render(page);
+---
+<Base lang={lang} title={`${s.about} | ${site.name}`} description={page.data.short || s.homeDescription} path="about/" hidden={!page.data.short}>
+  <div class="band"><div class="wrap page">
+    <h1>{page.data.title}</h1>
+    <p class="lead">{page.data.short}</p>
+    <div class="prose"><Content /></div>
+  </div></div>
+</Base>

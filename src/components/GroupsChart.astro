@@ -1,0 +1,124 @@
+---
+// Compares the two customer groups by age, job and income.
+// Counts come from the intermediate notebook, with the age labels corrected (see the case study).
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang; names: [string, string] }
+const { lang, names } = Astro.props;
+const s = t[lang].groups;
+const totals = [3397, 2025];
+const counts = {
+  age: [[669, 2], [2538, 564], [190, 905], [0, 416], [0, 138]],
+  job: [[2484, 436], [375, 931], [114, 185], [69, 146], [355, 327]],
+  income: [[2207, 105], [1178, 565], [12, 899], [0, 456]],
+};
+const MAX = 0.75; // the longest bar, 2,538 of 3,397; one scale for all three views
+const num = (n: number) => n.toLocaleString(lang);
+const pct = (n: number, g: number) => {
+  const v = (n / totals[g]) * 100;
+  return n > 0 && v < 1 ? '<1%' : `${Math.round(v)}%`;
+};
+const views = (['age', 'job', 'income'] as const).map((key) => ({
+  key,
+  ...s[key],
+  rows: counts[key].map((pair, i) => ({
+    label: s[key].rows[i],
+    bars: pair.map((n, g) => ({ n, size: Math.min(n / totals[g] / MAX, 1), pct: pct(n, g) })),
+    detail: pair.map((n, g) => `${names[g]}: ${num(n)} ${s.of} ${num(totals[g])}`).join('. ') + '.',
+  })),
+}));
+---
+<figure class="groups" data-hint={s.hint}>
+  <fieldset>
+    <legend>{s.compare}</legend>
+    {views.map((v, i) => (
+      <label><input type="radio" name="groups-view" value={v.key} checked={i === 0} />{v.name}</label>
+    ))}
+  </fieldset>
+
+  <ul class="legend">
+    {names.map((n, g) => <li><i class={`g${g}`}></i>{n}</li>)}
+  </ul>
+
+  <div class="views">
+    {views.map((v) => (
+      <div class={`view ${v.key}`}>
+        <p class="point">{v.point}</p>
+        <ul>
+          {v.rows.map((r) => (
+            <li>
+              <button type="button" data-detail={`${r.label}. ${r.detail}`} aria-label={`${r.label}. ${r.detail} (${r.bars.map((b) => b.pct).join(', ')})`}>
+                <span class="label">{r.label}</span>
+                <span class="bars">
+                  {r.bars.map((b, g) => (
+                    <span class="line">{b.n > 0 && <i class={`g${g}`} style={`--size:${b.size.toFixed(4)}`}></i>}<b>{b.pct}</b></span>
+                  ))}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <figcaption><span class="detail" aria-hidden="true">{s.hint}</span>{s.note}</figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.groups').forEach((chart) => {
+    const detail = chart.querySelector<HTMLElement>('.detail')!;
+    let active: Element | null = null;
+    const show = (row: HTMLElement | null) => {
+      active?.classList.remove('on');
+      row?.classList.add('on');
+      active = row;
+      detail.textContent = row?.dataset.detail ?? chart.dataset.hint!;
+    };
+    chart.querySelectorAll<HTMLElement>('button').forEach((row) => {
+      for (const event of ['pointerenter', 'focus', 'click']) row.addEventListener(event, () => show(row));
+    });
+    chart.addEventListener('change', () => show(null));
+  });
+</script>
+
+<style>
+  .groups { width: 100%; container-type: inline-size; }
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  legend { padding: 0; margin-bottom: var(--space-2); font: 600 15px/20px var(--font-text); }
+  label { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--line-strong); border-radius: var(--radius-control); font: 600 15px/20px var(--font-text); cursor: pointer; transition: background-color 150ms ease-out; }
+  label:hover, label:has(:checked) { background: var(--surface-tint); }
+  label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+  input { width: 18px; height: 18px; margin: 0; accent-color: var(--action); outline: none; }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); margin-top: var(--space-4); font: 450 15px/20px var(--font-text); }
+  .legend li { display: flex; align-items: center; gap: var(--space-2); }
+  .legend i { width: 16px; height: 16px; border-radius: var(--radius-tile); }
+  .g0 { background: var(--galaxy-blue); border: 1.5px solid var(--galaxy-blue); }
+  .g1 { background: var(--seed-pearl); border: 1.5px solid var(--galaxy-blue); }
+
+  /* All views share one grid cell, so the card keeps its height when the view changes. */
+  .views { display: grid; margin-top: var(--space-3); }
+  .view { grid-area: 1 / 1; min-width: 0; visibility: hidden; }
+  .groups:has([value='age']:checked) .age,
+  .groups:has([value='job']:checked) .job,
+  .groups:has([value='income']:checked) .income { visibility: visible; }
+  .view .point { max-width: 52ch; margin-bottom: var(--space-3); font: 650 18px/26px var(--font-text); color: var(--ink); }
+  .view li + li { margin-top: var(--space-1); }
+
+  button { display: grid; grid-template-columns: 148px minmax(0, 1fr); align-items: center; gap: var(--space-3); width: calc(100% + 2 * var(--space-2)); min-height: 44px; margin-inline: calc(-1 * var(--space-2)); padding: var(--space-1) var(--space-2); border: 0; border-radius: var(--radius-control); background: none; color: var(--ink); text-align: left; font: 450 15px/20px var(--font-text); cursor: pointer; transition: background-color 150ms ease-out; }
+  button.on { background: var(--surface-tint); }
+  .bars { display: grid; gap: 2px; }
+  .line { display: flex; align-items: center; gap: var(--space-2); height: 18px; }
+  .line i { flex: none; box-sizing: border-box; width: max(4px, calc((100% - 48px) * var(--size))); height: 16px; border-radius: 0 var(--radius-tile) var(--radius-tile) 0; }
+  .line b { font: 600 13px/18px var(--font-text); font-variant-numeric: tabular-nums; }
+
+  figcaption { margin-top: var(--space-3); font: 450 13px/18px var(--font-text); color: var(--ink-muted); }
+  .detail { display: block; min-height: 40px; margin-bottom: var(--space-2); font: 600 15px/20px var(--font-text); color: var(--ink); }
+
+  @container (max-width: 420px) {
+    button { grid-template-columns: minmax(0, 1fr); gap: 2px; padding-block: var(--space-2); }
+    .detail { min-height: 60px; }
+  }
+  @media (prefers-reduced-motion: reduce) { label, button { transition: none; } }
+  @media (forced-colors: active) { .g0 { forced-color-adjust: none; } .g1 { forced-color-adjust: none; } }
+</style>

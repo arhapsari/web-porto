@@ -1,0 +1,101 @@
+/* Values and rules from the "web-design-system" (Aqua Splash 2027) design system. Component classes (btn, card, badge, notice) are copied from its bundle.css. */
+:root {
+  color-scheme: light;
+  --aqua-splash: #85ced1;
+  --galaxy-blue: #2b4d7d;
+  --sea-of-belize: #296c97;
+  --surf-spray: #b4c7c1;
+  --temple-gray: #c9c4c1;
+  --moonscape: #74606b;
+  --summer-sun: #eee236;
+  --coral-reef: #faa181;
+  --seed-pearl: #e6dac4;
+
+  --surface: #ffffff;
+  --surface-tint: var(--surf-spray);
+  --ink: var(--galaxy-blue);
+  --ink-muted: var(--moonscape);
+  --on-brand: var(--galaxy-blue);
+  --line: var(--temple-gray);
+  --line-strong: var(--sea-of-belize);
+  --action: var(--galaxy-blue);
+  --action-hover: var(--sea-of-belize);
+  --on-action: #ffffff;
+  --focus: var(--sea-of-belize);
+  --link: var(--sea-of-belize);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 40px;
+  --space-12: 80px;
+  --radius-control: 8px;
+  --radius-panel: 16px;
+  --radius-tile: 4px;
+  --gutter: clamp(16px, 5vw, 40px);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 16px/25px var(--font-text);
+  text-wrap: pretty;
+}
+main { flex: 1; }
+h1, h2, h3, p, figure, ul, dl, dd { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+h1 { font-size: clamp(40px, 5vw, 60px); line-height: 1.067; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 34px; line-height: 42px; font-weight: 700; letter-spacing: -0.01em; }
+h3 { font-size: 22px; line-height: 30px; font-weight: 600; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.wrap { width: 100%; max-width: 1200px; margin-inline: auto; padding-inline: var(--gutter); }
+.band { padding-block: var(--space-8) var(--space-12); }
+.page { display: grid; gap: var(--space-6); justify-items: start; }
+.lead { font-size: 18px; line-height: 26px; max-width: 60ch; }
+.tap { display: inline-flex; align-items: center; min-height: 44px; font: 600 15px/20px var(--font-text); text-decoration: none; }
+.tap:hover { text-decoration: underline; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: var(--space-2) var(--space-4); border: 1px solid transparent; border-radius: var(--radius-control); font: 600 15px/20px var(--font-text); background: var(--action); color: var(--on-action); text-decoration: none; transition: background-color 150ms ease-out; }
+.btn:hover { background: var(--action-hover); }
+.btn.secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.btn.secondary:hover { background: var(--surface-tint); }
+.btn.text { background: none; color: var(--link); padding-inline: 0; }
+.btn.text:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+.card { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--surface); padding: var(--space-6); }
+.card h2, .card h3 { margin: 0 0 var(--space-1); font: 650 18px/26px var(--font-text); letter-spacing: 0; }
+.card p { color: var(--ink-muted); }
+.card .figure { font: 600 36px/44px var(--font-display); color: var(--ink); margin: var(--space-2) 0; font-variant-numeric: tabular-nums; }
+.card.brand { background: var(--aqua-splash); border-color: var(--aqua-splash); }
+.card.brand p, .card.brand .figure { color: var(--on-brand); }
+.badge { display: inline-flex; align-items: center; padding: 3px var(--space-2); border-radius: var(--radius-tile); font: 600 13px/18px var(--font-text); background: var(--temple-gray); color: var(--on-brand); }
+.notice { display: flex; gap: var(--space-3); width: 100%; padding: var(--space-3) var(--space-4); border-radius: var(--radius-control); background: var(--surface-tint); }
+.notice svg { flex: none; width: 20px; height: 20px; margin-top: 2px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.notice b { display: block; font-weight: 650; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: var(--space-4); top: var(--space-4); z-index: 1; }
+
+aside a, .prose a { color: var(--sea-of-belize); text-decoration: underline; }
+.prose > * + * { margin-top: var(--space-4); }
+.prose h2 { margin-top: 64px; }
+.prose > h2:first-child { margin-top: 0; }
+.prose h3 { margin-top: var(--space-8); }
+.prose h3 + * { margin-top: var(--space-2); }
+.prose ul { padding-left: 1.2em; }
+.prose li + li { margin-top: var(--space-2); }
+.prose img { max-width: 100%; height: auto; border-radius: var(--radius-control); }
+.prose strong { font-weight: 650; }
+.prose table { width: 100%; border: 1px solid var(--line); border-radius: var(--radius-panel); border-spacing: 0; overflow: hidden; margin-top: var(--space-6); }
+.prose th, .prose td { padding: var(--space-3) var(--space-4); text-align: left; vertical-align: top; font-variant-numeric: tabular-nums; }
+.prose th { font: 600 15px/20px var(--font-text); background: var(--surface-tint); }
+.prose td { border-top: 1px solid var(--line); }
+.prose td:first-child { font-weight: 600; font-size: 15px; }
+@media (max-width: 600px) { .prose th, .prose td { padding: var(--space-3) var(--space-2); font-size: 15px; line-height: 20px; } }

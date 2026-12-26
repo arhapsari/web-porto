@@ -1,0 +1,24 @@
+{
+  "question": "Ada berapa jenis nasabah?",
+  "lead": "Pada 2022 saya mengelompokkan 5.422 investor reksa dana menjadi dua kelompok. Inilah temuan saya, dan apa yang akan saya lakukan secara berbeda sekarang.",
+  "caption": "Setiap ubin mewakili sekitar 100 nasabah: biru tua untuk investor pemula, krem untuk pekerja mapan.",
+  "chartTitle": "Siapa saja di tiap kelompok",
+  "chartText": "Usia, pekerjaan, dan penghasilan membedakan kedua kelompok. Ketiganya juga saya pakai untuk membentuk kelompok, jadi grafik ini menggambarkan kelompoknya, bukan membuktikan bahwa dua adalah jumlah yang tepat. Studi kasusnya membahas hal itu.",
+  "groupsTitle": "Temuan saya",
+  "cards": [
+    {
+      "title": "Investor pemula",
+      "figure": "3.397",
+      "text": "Sebagian besar pelajar, kebanyakan berusia 20-an, dan mayoritas berpenghasilan di bawah Rp10 juta."
+    },
+    {
+      "title": "Pekerja mapan",
+      "figure": "2.025",
+      "text": "Paling banyak karyawan swasta berusia 30-an, dengan penghasilan Rp50–⁠100 juta."
+    },
+    {
+      "title": "Yang akan saya ubah",
+      "text": "Memeriksa setiap label usia, menyamakan skala data sebelum membaca model obligasi, dan memasangkan setiap skor dengan nasabah yang benar."
+    }
+  ]
+}
