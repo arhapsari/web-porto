@@ -4,11 +4,16 @@ summary: Grouping 5,422 mutual fund investors to decide who should hear about go
 type: analysis
 year: 2022
 context: RevoU Full Stack Data Analytics, course project
-tools: [Python, pandas, scikit-learn, seaborn]
+tools:
+  - Python
+  - pandas
+  - scikit-learn
+  - seaborn
 repo: https://github.com/arhapsari/Customer-Clustering-Assignment
 order: 1
-noticeTitle: Some results in the notebooks are wrong
-noticeText: They are kept as submitted. The corrections are under “What I would change”.
+noticeTitle: Some results in the notebooks are incorrect
+noticeText: They are kept as submitted. As I read through it again, my latest thoughts are under “What I would change”.
+draft: false
 ---
 
 ## The question
