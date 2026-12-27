@@ -1,16 +1,14 @@
 ---
 // Joins the menu and search engines by itself once there are enough projects (see src/content.ts).
-import Base from '../../../layouts/Base.astro';
-import ProjectCards from '../../../components/ProjectCards.astro';
-import { getProjects, PROJECTS_PAGE_MIN } from '../../../content';
-import { langPaths, site, t } from '../../../i18n';
-export const getStaticPaths = langPaths;
-const { lang } = Astro.props;
-const s = t[lang];
-const projects = await getProjects(lang);
+import Base from '../../layouts/Base.astro';
+import ProjectCards from '../../components/ProjectCards.astro';
+import { getProjects, PROJECTS_PAGE_MIN } from '../../content';
+import { site, text } from '../../text';
+const s = text;
+const projects = await getProjects();
 const types = [...new Set(projects.map((p) => p.data.type))];
 ---
-<Base lang={lang} title={`${s.projects} | ${site.name}`} description={s.homeDescription} path="projects/" hidden={projects.length < PROJECTS_PAGE_MIN}>
+<Base title={`${s.projects} | ${site.name}`} description={s.homeDescription} path="projects/" hidden={projects.length < PROJECTS_PAGE_MIN}>
   <div class="band"><div class="wrap page">
     <h1>{s.projects}</h1>
     {types.length > 1 && (
@@ -21,7 +19,7 @@ const types = [...new Set(projects.map((p) => p.data.type))];
         ))}
       </fieldset>
     )}
-    <ProjectCards lang={lang} projects={projects} />
+    <ProjectCards projects={projects} />
   </div></div>
 </Base>
 

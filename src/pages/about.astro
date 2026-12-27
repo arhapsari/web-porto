@@ -1,0 +1,16 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getPage } from '../content';
+import { site, text } from '../text';
+const s = text;
+const page = await getPage('about');
+const { Content } = await render(page);
+---
+<Base title={`${s.about} | ${site.name}`} description={page.data.short || s.homeDescription} path="about/" hidden={!page.data.short}>
+  <div class="band"><div class="wrap page">
+    <h1>{page.data.title}</h1>
+    <p class="lead">{page.data.short}</p>
+    <div class="prose"><Content /></div>
+  </div></div>
+</Base>

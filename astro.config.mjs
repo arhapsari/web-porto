@@ -1,11 +1,10 @@
 import { defineConfig, fontProviders } from 'astro/config';
 
 export default defineConfig({
-  // Set by Vercel at build time; used for canonical and language links.
+  // Set by Vercel at build time; used for canonical links.
   site: process.env.VERCEL_PROJECT_PRODUCTION_URL
     ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
     : 'http://localhost:4321',
-  i18n: { defaultLocale: 'en', locales: ['en', 'id'] },
   fonts: [
     {
       provider: fontProviders.fontsource(),

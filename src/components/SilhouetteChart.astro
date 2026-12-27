@@ -1,13 +1,11 @@
 ---
-import { t, type Lang } from '../i18n';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
-const s = t[lang];
+import { text } from '../text';
+const s = text;
 // Average silhouette score for 2 to 10 clusters, from the intermediate notebook.
 const scores = [0.2921, 0.2351, 0.2439, 0.2569, 0.2636, 0.2683, 0.2765, 0.3058, 0.3083];
 const y = (v: number) => 250 - ((v - 0.2) / 0.12) * 200;
 const points = scores.map((v, i) => ({ k: i + 2, x: 50 + i * 58, y: y(v), v }));
-const fmt = (v: number, d: number) => v.toLocaleString(lang, { minimumFractionDigits: d, maximumFractionDigits: d });
+const fmt = (v: number, d: number) => v.toLocaleString('en', { minimumFractionDigits: d, maximumFractionDigits: d });
 const first = points[0], last = points[points.length - 1];
 ---
 <figure>

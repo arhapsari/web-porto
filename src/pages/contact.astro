@@ -1,13 +1,11 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { getPage } from '../../content';
-import { langPaths, site, t } from '../../i18n';
-export const getStaticPaths = langPaths;
-const { lang } = Astro.props;
-const s = t[lang];
-const page = (await getPage('contact', lang)).data;
+import Base from '../layouts/Base.astro';
+import { getPage } from '../content';
+import { site, text } from '../text';
+const s = text;
+const page = (await getPage('contact')).data;
 ---
-<Base lang={lang} title={`${s.contact} | ${site.name}`} description={page.text} path="contact/">
+<Base title={`${s.contact} | ${site.name}`} description={page.text} path="contact/">
   <div class="band"><div class="wrap page">
     <h1>{page.title}</h1>
     <p class="lead">{page.text}</p>

@@ -1,4 +1,0 @@
----
-title: Tentang saya
-short: ""
----

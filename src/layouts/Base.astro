@@ -2,27 +2,23 @@
 import { Font } from 'astro:assets';
 import '../styles/global.css';
 import { getPage, getProjects, PROJECTS_PAGE_MIN } from '../content';
-import { href, site, t, type Lang } from '../i18n';
+import { site, text } from '../text';
 
 interface Props {
-  lang: Lang;
   title: string;
   description: string;
-  /** Path without the language prefix, such as "about/". */
+  /** Path from the site root, such as "about/". */
   path?: string;
   hidden?: boolean;
-  /** Set to false when this page has no version in the other language. */
-  translated?: boolean;
 }
-const { lang, title, description, path = '', hidden = false, translated = true } = Astro.props;
-const s = t[lang];
-const other: Lang = lang === 'en' ? 'id' : 'en';
-const hasAbout = (await getPage('about', lang)).data.short !== '';
-const workPath = (await getProjects(lang)).length >= PROJECTS_PAGE_MIN ? href(lang, 'projects/') : `${href(lang)}#work`;
-const url = (l: Lang) => new URL(href(l, path), Astro.site).href;
+const { title, description, path = '', hidden = false } = Astro.props;
+const s = text;
+const hasAbout = (await getPage('about')).data.short !== '';
+const workPath = (await getProjects()).length >= PROJECTS_PAGE_MIN ? '/projects/' : '/#work';
+const url = new URL(path, Astro.site).href;
 ---
 <!doctype html>
-<html lang={lang}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
@@ -33,30 +29,18 @@ const url = (l: Lang) => new URL(href(l, path), Astro.site).href;
     <meta property="og:type" content="website" />
     <meta name="theme-color" content="#85ced1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {hidden ? <meta name="robots" content="noindex" /> : (
-      <>
-        <link rel="canonical" href={url(lang)} />
-        {translated && (
-          <>
-            <link rel="alternate" hreflang="en" href={url('en')} />
-            <link rel="alternate" hreflang="id" href={url('id')} />
-            <link rel="alternate" hreflang="x-default" href={url('en')} />
-          </>
-        )}
-      </>
-    )}
+    {hidden ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
     <Font cssVariable="--font-display" preload={[{ weight: 700 }]} />
     <Font cssVariable="--font-text" preload />
   </head>
   <body>
     <a class="skip btn" href="#content">{s.skip}</a>
     <header class="wrap">
-      <p class="id"><a class="name" href={href(lang)}>{site.name}</a> <span>{s.role}</span></p>
+      <p class="id"><a class="name" href="/">{site.name}</a> <span>{s.role}</span></p>
       <nav aria-label={s.menu}>
         <a class="tap" href={workPath}>{s.work}</a>
-        {hasAbout && <a class="tap" href={href(lang, 'about/')}>{s.about}</a>}
-        <a class="tap" href={href(lang, 'contact/')}>{s.contact}</a>
-        <a class="tap" href={href(other, translated ? path : '')} lang={other} hreflang={other} aria-label={s.switchTo}>{other.toUpperCase()}</a>
+        {hasAbout && <a class="tap" href="/about/">{s.about}</a>}
+        <a class="tap" href="/contact/">{s.contact}</a>
       </nav>
     </header>
     <main id="content"><slot /></main>

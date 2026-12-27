@@ -1,0 +1,45 @@
+import settings from './content/settings.json';
+
+// Text for menus, buttons and charts. Everything else is in src/content and can be edited at /admin.
+export const site = { name: 'Anandia Hapsari', ...settings };
+
+export const text = {
+  role: 'Data analyst',
+  skip: 'Skip to content',
+  menu: 'Main',
+  work: 'Work',
+  about: 'About',
+  contact: 'Contact',
+  homeTitle: 'Anandia Hapsari, data analyst',
+  homeDescription: 'Portfolio of Anandia Hapsari, a data analyst in Indonesia.',
+  read: 'Read the case study',
+  moreAbout: 'More about me',
+  projects: 'All projects',
+  analysis: 'Analysis',
+  app: 'Web app',
+  all: 'All',
+  filter: 'Show',
+  code: 'Notebooks on GitHub',
+  live: 'Open the app',
+  tools: 'Tools',
+  context: 'Context',
+  chartTitle: 'How cleanly customers separate, by average silhouette score',
+  chartAlt: 'Line chart of average silhouette score for 2 to 10 clusters. It is 0.292 at 2 clusters, lowest at 0.235 with 3, and highest at 0.308 with 10.',
+  chose: 'I chose 2: 0.292',
+  higher: '10 scored higher: 0.308',
+  axis: 'Number of clusters',
+  groups: {
+    compare: 'Compare the groups by',
+    of: 'of',
+    hint: 'Choose a row to see the number of customers.',
+    note: 'Share of customers in each group. Based on 5,422 customers.',
+    age: { name: 'Age', point: 'Three in four newbies are in their twenties. Most established earners are 30 or older.', rows: ['Under 20', '20–29', '30–39', '40–49', '50 and over'] },
+    job: { name: 'Job', point: 'Most newbies are students. Almost half of established earners work in the private sector.', rows: ['Student', 'Private sector', 'Homemaker', 'Business owner', 'Other'] },
+    income: { name: 'Income', point: 'Almost all newbies earn Rp 50 million or less. Two in three established earners earn more.', rows: ['Under Rp 10 million', 'Rp 10–50 million', 'Rp 50–100 million', 'Over Rp 100 million'] },
+  },
+  notFound: 'This page does not exist',
+  goHome: 'Go to the home page',
+  backHome: 'Back to home',
+  moreProjects: 'More projects',
+  tilesAlt: '54 tiles, each for about 100 customers: 34 navy tiles for investment newbies and 20 pearl tiles for established earners.',
+} as const;

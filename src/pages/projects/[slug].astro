@@ -1,30 +1,25 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import GroupsChart from '../../../components/GroupsChart.astro';
-import SilhouetteChart from '../../../components/SilhouetteChart.astro';
-import { getPage, getProjects, slugOf } from '../../../content';
-import { href, langs, site, t } from '../../../i18n';
+import Base from '../../layouts/Base.astro';
+import GroupsChart from '../../components/GroupsChart.astro';
+import SilhouetteChart from '../../components/SilhouetteChart.astro';
+import { getPage, getProjects } from '../../content';
+import { site, text } from '../../text';
 
 export async function getStaticPaths() {
-  const all = await Promise.all(langs.map(async (lang) => ({ lang, projects: await getProjects(lang) })));
-  return all.flatMap(({ lang, projects }) => projects.map((project) => {
-    const slug = slugOf(project.id);
-    const translated = all.every((l) => l.projects.some((p) => slugOf(p.id) === slug));
-    return { params: { lang: lang === 'en' ? undefined : lang, slug }, props: { project, lang, slug, translated } };
-  }));
+  return (await getProjects()).map((project) => ({ params: { slug: project.id }, props: { project } }));
 }
-const { project, lang, slug, translated } = Astro.props;
-const s = t[lang];
+const { project } = Astro.props;
+const s = text;
 const d = project.data;
-const cards = (await getPage('home', lang)).data.cards;
+const cards = (await getPage('home')).data.cards;
 // A line with only [chart: groups] or [chart: silhouette] in the Markdown becomes that chart.
 // Splitting on the captured name gives text, chart name, text, and so on.
 const parts = (project.rendered?.html ?? '').split(/<p>\[chart: (groups|silhouette)\]<\/p>/);
 ---
-<Base lang={lang} title={`${d.title} | ${site.name}`} description={d.summary} path={`projects/${slug}/`} translated={translated}>
+<Base title={`${d.title} | ${site.name}`} description={d.summary} path={`projects/${project.id}/`}>
   <article>
     <div class="wrap page top">
-      <a class="tap back" href={href(lang)}>
+      <a class="tap back" href="/">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" /></svg>{s.backHome}
       </a>
       <span class="badge">{s[d.type]}</span>
@@ -51,7 +46,7 @@ const parts = (project.rendered?.html ?? '').split(/<p>\[chart: (groups|silhouet
           if (i % 2 === 0) return part.trim() && <div class="prose" set:html={part} />;
           return (
             <div class="card chart">
-              {part === 'groups' ? <GroupsChart lang={lang} names={[cards[0].title, cards[1].title]} /> : <SilhouetteChart lang={lang} />}
+              {part === 'groups' ? <GroupsChart names={[cards[0].title, cards[1].title]} /> : <SilhouetteChart />}
             </div>
           );
         })}

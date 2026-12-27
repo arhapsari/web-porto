@@ -1,10 +1,10 @@
 ---
 // Compares the two customer groups by age, job and income.
 // Counts come from the intermediate notebook, with the age labels corrected (see the case study).
-import { t, type Lang } from '../i18n';
-interface Props { lang: Lang; names: [string, string] }
-const { lang, names } = Astro.props;
-const s = t[lang].groups;
+import { text } from '../text';
+interface Props { names: [string, string] }
+const { names } = Astro.props;
+const s = text.groups;
 const totals = [3397, 2025];
 const counts = {
   age: [[669, 2], [2538, 564], [190, 905], [0, 416], [0, 138]],
@@ -12,7 +12,7 @@ const counts = {
   income: [[2207, 105], [1178, 565], [12, 899], [0, 456]],
 };
 const MAX = 0.75; // the longest bar, 2,538 of 3,397; one scale for all three views
-const num = (n: number) => n.toLocaleString(lang);
+const num = (n: number) => n.toLocaleString('en');
 const pct = (n: number, g: number) => {
   const v = (n / totals[g]) * 100;
   return n > 0 && v < 1 ? '<1%' : `${Math.round(v)}%`;

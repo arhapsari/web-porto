@@ -1,16 +1,15 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { slugOf } from '../content';
-import { href, t, type Lang } from '../i18n';
-interface Props { lang: Lang; projects: CollectionEntry<'projects'>[]; heading?: 'h2' | 'h3' }
-const { lang, projects, heading: H = 'h2' } = Astro.props;
+import { text } from '../text';
+interface Props { projects: CollectionEntry<'projects'>[]; heading?: 'h2' | 'h3' }
+const { projects, heading: H = 'h2' } = Astro.props;
 ---
 <ul>
   {projects.map((p) => (
     <li class="card" data-type={p.data.type}>
-      <H><a href={href(lang, `projects/${slugOf(p.id)}/`)}>{p.data.title}</a></H>
+      <H><a href={`/projects/${p.id}/`}>{p.data.title}</a></H>
       <p>{p.data.summary}</p>
-      <p class="meta"><span class="badge">{t[lang][p.data.type]}</span> {p.data.year}</p>
+      <p class="meta"><span class="badge">{text[p.data.type]}</span> {p.data.year}</p>
     </li>
   ))}
 </ul>

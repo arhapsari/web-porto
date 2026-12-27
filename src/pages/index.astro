@@ -1,27 +1,25 @@
 ---
-import Base from '../../layouts/Base.astro';
-import ProjectCards from '../../components/ProjectCards.astro';
-import GroupsChart from '../../components/GroupsChart.astro';
-import Tiles from '../../components/Tiles.astro';
-import { getPage, getProjects, slugOf } from '../../content';
-import { href, langPaths, t } from '../../i18n';
-export const getStaticPaths = langPaths;
-const { lang } = Astro.props;
-const s = t[lang];
+import Base from '../layouts/Base.astro';
+import ProjectCards from '../components/ProjectCards.astro';
+import GroupsChart from '../components/GroupsChart.astro';
+import Tiles from '../components/Tiles.astro';
+import { getPage, getProjects } from '../content';
+import { text } from '../text';
+const s = text;
 const featured = 'customer-clustering';
-const home = (await getPage('home', lang)).data;
-const about = (await getPage('about', lang)).data;
-const more = (await getProjects(lang)).filter((p) => slugOf(p.id) !== featured);
+const home = (await getPage('home')).data;
+const about = (await getPage('about')).data;
+const more = (await getProjects()).filter((p) => p.id !== featured);
 const repo = 'https://github.com/arhapsari/Customer-Clustering-Assignment';
 ---
-<Base lang={lang} title={s.homeTitle} description={s.homeDescription}>
+<Base title={s.homeTitle} description={s.homeDescription}>
   <div class="wrap sections" id="work">
     <section class="split hero">
       <div class="intro">
         <h1>{home.question}</h1>
         <p class="lead">{home.lead}</p>
         <div class="actions">
-          <a class="btn" href={href(lang, `projects/${featured}/`)}>{s.read}</a>
+          <a class="btn" href={`/projects/${featured}/`}>{s.read}</a>
           <a class="btn secondary" href={repo}>{s.code}</a>
         </div>
       </div>
@@ -49,13 +47,13 @@ const repo = 'https://github.com/arhapsari/Customer-Clustering-Assignment';
         <h2>{home.chartTitle}</h2>
         <p>{home.chartText}</p>
       </div>
-      <div class="card chart"><GroupsChart lang={lang} names={[home.cards[0].title, home.cards[1].title]} /></div>
+      <div class="card chart"><GroupsChart names={[home.cards[0].title, home.cards[1].title]} /></div>
     </section>
 
     {more.length > 0 && (
       <section class="stack">
         <h2>{s.moreProjects}</h2>
-        <ProjectCards lang={lang} projects={more} heading="h3" />
+        <ProjectCards projects={more} heading="h3" />
       </section>
     )}
 
@@ -63,7 +61,7 @@ const repo = 'https://github.com/arhapsari/Customer-Clustering-Assignment';
       <section class="stack">
         <h2>{about.title}</h2>
         <p class="lead">{about.short}</p>
-        <a class="btn text" href={href(lang, 'about/')}>{s.moreAbout}</a>
+        <a class="btn text" href="/about/">{s.moreAbout}</a>
       </section>
     )}
   </div>

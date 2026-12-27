@@ -8,11 +8,6 @@ backend:
 media_folder: public/images
 public_folder: /images
 
-i18n:
-  structure: multiple_folders
-  locales: [en, id]
-  default_locale: en
-
 output:
   omit_empty_optional_fields: true
 
@@ -22,74 +17,67 @@ collections:
     label_singular: Project
     folder: src/content/projects
     create: true
-    i18n: true
     slug: '{{title}}'
     summary: '{{title}} ({{year}})'
     fields:
-      - { name: title, label: Title, widget: string, i18n: true }
-      - { name: summary, label: Summary, widget: text, i18n: true, hint: One or two sentences. Shown on cards and at the top of the case study. }
+      - { name: title, label: Title, widget: string }
+      - { name: summary, label: Summary, widget: text, hint: One or two sentences. Shown on cards and at the top of the case study. }
       - name: type
         label: Type
         widget: select
-        i18n: duplicate
         default: analysis
         options:
           - { label: Analysis, value: analysis }
           - { label: Web app, value: app }
-      - { name: year, label: Year, widget: number, value_type: int, i18n: duplicate }
-      - { name: context, label: Context, widget: string, i18n: true, hint: For example "Course project" or "Personal project". }
-      - { name: tools, label: Tools, widget: list, i18n: duplicate, required: false, hint: Separate with commas. }
-      - { name: repo, label: Code link, widget: string, type: url, i18n: duplicate, required: false }
-      - { name: live, label: Live app link, widget: string, type: url, i18n: duplicate, required: false }
-      - { name: order, label: Position, widget: number, value_type: int, i18n: duplicate, required: false, hint: Lower numbers come first. }
-      - { name: noticeTitle, label: Notice heading, widget: string, i18n: true, required: false, hint: Optional message above the case study. }
-      - { name: noticeText, label: Notice text, widget: string, i18n: true, required: false }
-      - { name: draft, label: Draft, widget: boolean, i18n: duplicate, default: false, required: false, hint: Drafts do not appear on the site. The files are still visible in the public GitHub repository. }
-      - { name: body, label: Case study, widget: markdown, i18n: true, hint: "A line with only [chart: groups] or [chart: silhouette] shows that chart. Both use the customer clustering data." }
+      - { name: year, label: Year, widget: number, value_type: int }
+      - { name: context, label: Context, widget: string, hint: For example "Course project" or "Personal project". }
+      - { name: tools, label: Tools, widget: list, required: false, hint: Separate with commas. }
+      - { name: repo, label: Code link, widget: string, type: url, required: false }
+      - { name: live, label: Live app link, widget: string, type: url, required: false }
+      - { name: order, label: Position, widget: number, value_type: int, required: false, hint: Lower numbers come first. }
+      - { name: noticeTitle, label: Notice heading, widget: string, required: false, hint: Optional message above the case study. }
+      - { name: noticeText, label: Notice text, widget: string, required: false }
+      - { name: draft, label: Draft, widget: boolean, default: false, required: false, hint: Drafts do not appear on the site. The files are still visible in the public GitHub repository. }
+      - { name: body, label: Case study, widget: markdown, hint: "A line with only [chart: groups] or [chart: silhouette] shows that chart. Both use the customer clustering data." }
 
   - name: pages
     label: Pages
-    i18n: true
     files:
       - name: home
         label: Home
-        file: src/content/pages/{{locale}}/home.json
-        i18n: true
+        file: src/content/pages/home.json
         fields:
-          - { name: question, label: Headline, widget: string, i18n: true }
-          - { name: lead, label: Introduction, widget: text, i18n: true }
-          - { name: caption, label: Picture caption, widget: string, i18n: true }
-          - { name: chartTitle, label: Chart heading, widget: string, i18n: true }
-          - { name: chartText, label: Chart text, widget: text, i18n: true }
-          - { name: groupsTitle, label: Cards heading, widget: string, i18n: true }
+          - { name: question, label: Headline, widget: string }
+          - { name: lead, label: Introduction, widget: text }
+          - { name: caption, label: Picture caption, widget: string }
+          - { name: chartTitle, label: Chart heading, widget: string }
+          - { name: chartText, label: Chart text, widget: text }
+          - { name: groupsTitle, label: Cards heading, widget: string }
           - name: cards
             label: Cards
             label_singular: Card
             widget: list
-            i18n: true
             min: 3
             max: 3
             summary: '{{title}}'
             hint: Always three. The first card is aqua.
             fields:
-              - { name: title, label: Title, widget: string, i18n: true }
-              - { name: figure, label: Key number, widget: string, i18n: true, required: false }
-              - { name: text, label: Text, widget: text, i18n: true }
+              - { name: title, label: Title, widget: string }
+              - { name: figure, label: Key number, widget: string, required: false }
+              - { name: text, label: Text, widget: text }
       - name: about
         label: About
-        file: src/content/pages/{{locale}}/about.md
-        i18n: true
+        file: src/content/pages/about.md
         fields:
-          - { name: title, label: Title, widget: string, i18n: true }
-          - { name: short, label: Short text, widget: text, i18n: true, required: false, hint: Two or three sentences. About stays off the site in each language until this is filled in. }
-          - { name: body, label: More about you, widget: markdown, i18n: true, required: false }
+          - { name: title, label: Title, widget: string }
+          - { name: short, label: Short text, widget: text, required: false, hint: Two or three sentences. About stays off the site until this is filled in. }
+          - { name: body, label: More about you, widget: markdown, required: false }
       - name: contact
         label: Contact
-        file: src/content/pages/{{locale}}/contact.json
-        i18n: true
+        file: src/content/pages/contact.json
         fields:
-          - { name: title, label: Title, widget: string, i18n: true }
-          - { name: text, label: Text, widget: text, i18n: true }
+          - { name: title, label: Title, widget: string }
+          - { name: text, label: Text, widget: text }
       - name: settings
         label: Profile links
         file: src/content/settings.json

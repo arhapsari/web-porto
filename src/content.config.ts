@@ -8,9 +8,9 @@ import { z } from 'astro/zod';
 const optional = <T extends z.ZodType>(schema: T) =>
   z.preprocess((v) => (v === '' || v === null ? undefined : v), schema.optional());
 
-// One Markdown file per project and language: src/content/projects/<lang>/<slug>.md
+// One Markdown file per project: src/content/projects/<slug>.md
 const projects = defineCollection({
-  loader: glob({ pattern: '{en,id}/*.md', base: './src/content/projects' }),
+  loader: glob({ pattern: '*.md', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
     summary: z.string(),
@@ -28,7 +28,7 @@ const projects = defineCollection({
 });
 
 const home = defineCollection({
-  loader: glob({ pattern: '{en,id}/home.json', base: './src/content/pages' }),
+  loader: glob({ pattern: 'home.json', base: './src/content/pages' }),
   schema: z.object({
     question: z.string(),
     lead: z.string(),
@@ -41,13 +41,13 @@ const home = defineCollection({
 });
 
 const contact = defineCollection({
-  loader: glob({ pattern: '{en,id}/contact.json', base: './src/content/pages' }),
+  loader: glob({ pattern: 'contact.json', base: './src/content/pages' }),
   schema: z.object({ title: z.string(), text: z.string() }),
 });
 
 // About stays off the site until `short` is filled in.
 const about = defineCollection({
-  loader: glob({ pattern: '{en,id}/about.md', base: './src/content/pages' }),
+  loader: glob({ pattern: 'about.md', base: './src/content/pages' }),
   schema: z.object({ title: z.string(), short: z.string().nullish().transform((v) => v?.trim() ?? '') }),
 });
 
