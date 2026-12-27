@@ -11,7 +11,7 @@ tools:
   - seaborn
 repo: https://github.com/arhapsari/Customer-Clustering-Assignment
 order: 1
-noticeTitle: Some results in the notebooks are incorrect
+noticeTitle: Some results in the notebooks are maybe incorrect
 noticeText: They are kept as submitted. As I read through it again, my latest thoughts are under “What I would change”.
 draft: false
 ---
