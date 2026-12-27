@@ -41,4 +41,6 @@ Sign in at `/admin/` with a GitHub access token that can write to this repositor
 
 To add a project by hand, put a file with the same name in `src/content/projects/en/` and `src/content/projects/id/`. Set `draft: true` to keep it off the site; the file is still visible in this repository.
 
+A line with only `[chart: groups]` or `[chart: silhouette]` in a case study shows that chart. Both charts use the customer clustering data.
+
 If you change a content field, update both `src/content.config.ts` and `public/admin/config.yml`.

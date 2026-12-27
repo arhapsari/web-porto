@@ -1,9 +1,9 @@
 ---
-import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import GroupsChart from '../../../components/GroupsChart.astro';
 import SilhouetteChart from '../../../components/SilhouetteChart.astro';
-import { getProjects, slugOf } from '../../../content';
-import { langs, site, t } from '../../../i18n';
+import { getPage, getProjects, slugOf } from '../../../content';
+import { href, langs, site, t } from '../../../i18n';
 
 export async function getStaticPaths() {
   const all = await Promise.all(langs.map(async (lang) => ({ lang, projects: await getProjects(lang) })));
@@ -16,11 +16,17 @@ export async function getStaticPaths() {
 const { project, lang, slug, translated } = Astro.props;
 const s = t[lang];
 const d = project.data;
-const { Content } = await render(project);
+const cards = (await getPage('home', lang)).data.cards;
+// A line with only [chart: groups] or [chart: silhouette] in the Markdown becomes that chart.
+// Splitting on the captured name gives text, chart name, text, and so on.
+const parts = (project.rendered?.html ?? '').split(/<p>\[chart: (groups|silhouette)\]<\/p>/);
 ---
 <Base lang={lang} title={`${d.title} | ${site.name}`} description={d.summary} path={`projects/${slug}/`} translated={translated}>
   <article>
     <div class="wrap page top">
+      <a class="tap back" href={href(lang)}>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" /></svg>{s.backHome}
+      </a>
       <span class="badge">{s[d.type]}</span>
       <h1>{d.title}</h1>
       <p class="lead">{d.summary}</p>
@@ -41,15 +47,24 @@ const { Content } = await render(project);
             <div><b>{d.noticeTitle}</b>{d.noticeText}</div>
           </div>
         )}
-        {d.chart === 'silhouette' && <SilhouetteChart lang={lang} />}
-        <div class="prose"><Content /></div>
+        {parts.map((part, i) => {
+          if (i % 2 === 0) return part.trim() && <div class="prose" set:html={part} />;
+          return (
+            <div class="card chart">
+              {part === 'groups' ? <GroupsChart lang={lang} names={[cards[0].title, cards[1].title]} /> : <SilhouetteChart lang={lang} />}
+            </div>
+          );
+        })}
       </div>
     </div>
   </article>
 </Base>
 
 <style>
-  .top { padding-top: var(--space-8); gap: var(--space-4); }
+  .back { gap: var(--space-2); color: var(--link); }
+  .back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (max-width: 480px) { .chart { padding: var(--space-4); } }
+  .top { padding-top: var(--space-4); gap: var(--space-4); }
   .top h1 { max-width: 14em; }
   .body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding-block: var(--space-8) var(--space-12); }
   .main { display: grid; grid-template-columns: minmax(0, 70ch); gap: var(--space-8); }

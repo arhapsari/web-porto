@@ -86,7 +86,7 @@ a { color: inherit; text-underline-offset: 4px; }
 aside a, .prose a { color: var(--sea-of-belize); text-decoration: underline; }
 .prose > * + * { margin-top: var(--space-4); }
 .prose h2 { margin-top: 64px; }
-.prose > h2:first-child { margin-top: 0; }
+.prose > :first-child { margin-top: 0; }
 .prose h3 { margin-top: var(--space-8); }
 .prose h3 + * { margin-top: var(--space-2); }
 .prose ul { padding-left: 1.2em; }

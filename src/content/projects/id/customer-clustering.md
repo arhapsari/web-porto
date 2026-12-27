@@ -6,7 +6,6 @@ year: 2022
 context: Proyek kursus RevoU Full Stack Data Analytics
 tools: [Python, pandas, scikit-learn, seaborn]
 repo: https://github.com/arhapsari/Customer-Clustering-Assignment
-chart: silhouette
 order: 1
 noticeTitle: Beberapa hasil di notebook keliru
 noticeText: Notebook dibiarkan seperti saat dikumpulkan. Koreksinya ada di bagian “Yang akan saya ubah”.
@@ -21,6 +20,8 @@ Kursus ini menyediakan profil nasabah, saldo reksa dana harian dari Agustus samp
 ## Temuan saya
 
 Dua kelompok memberi gambaran paling sederhana yang tetap berguna. Grafik elbow menekuk paling tajam di angka dua, dan dua kelompok mudah ditindaklanjuti oleh tim pemasaran.
+
+[chart: groups]
 
 | | Investor pemula | Pekerja mapan |
 | --- | --- | --- |
@@ -59,3 +60,5 @@ Saya menulis bahwa perempuan dan karyawan swasta lebih mungkin membeli. Skala da
 ### Dua kelompok adalah pilihan, bukan bukti
 
 Sepuluh klaster mendapat skor sedikit lebih tinggi daripada dua, 0,308 berbanding 0,292, dan keduanya rendah. Kelompok-kelompok ini saling tumpang tindih. Hasilnya juga lebih mencerminkan siapa nasabahnya, bukan cara mereka berinvestasi, karena kolom ya-atau-tidak seperti pekerjaan dan gender lebih dominan daripada data transaksi. Lain kali saya akan mengelompokkan berdasarkan perilaku investasi dulu, baru menggambarkan siapa mereka.
+
+[chart: silhouette]

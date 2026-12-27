@@ -20,7 +20,6 @@ const projects = defineCollection({
     tools: z.array(z.string()).default([]),
     repo: optional(z.url()),
     live: optional(z.url()),
-    chart: optional(z.enum(['silhouette'])),
     order: optional(z.number()),
     noticeTitle: optional(z.string()),
     noticeText: optional(z.string()),

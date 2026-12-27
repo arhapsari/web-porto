@@ -41,19 +41,11 @@ collections:
       - { name: tools, label: Tools, widget: list, i18n: duplicate, required: false, hint: Separate with commas. }
       - { name: repo, label: Code link, widget: string, type: url, i18n: duplicate, required: false }
       - { name: live, label: Live app link, widget: string, type: url, i18n: duplicate, required: false }
-      - name: chart
-        label: Built-in chart
-        widget: select
-        i18n: duplicate
-        required: false
-        hint: Only for the customer clustering project. Leave empty for others.
-        options:
-          - { label: Silhouette scores, value: silhouette }
       - { name: order, label: Position, widget: number, value_type: int, i18n: duplicate, required: false, hint: Lower numbers come first. }
       - { name: noticeTitle, label: Notice heading, widget: string, i18n: true, required: false, hint: Optional message above the case study. }
       - { name: noticeText, label: Notice text, widget: string, i18n: true, required: false }
       - { name: draft, label: Draft, widget: boolean, i18n: duplicate, default: false, required: false, hint: Drafts do not appear on the site. The files are still visible in the public GitHub repository. }
-      - { name: body, label: Case study, widget: markdown, i18n: true }
+      - { name: body, label: Case study, widget: markdown, i18n: true, hint: "A line with only [chart: groups] or [chart: silhouette] shows that chart. Both use the customer clustering data." }
 
   - name: pages
     label: Pages

@@ -6,7 +6,6 @@ year: 2022
 context: RevoU Full Stack Data Analytics, course project
 tools: [Python, pandas, scikit-learn, seaborn]
 repo: https://github.com/arhapsari/Customer-Clustering-Assignment
-chart: silhouette
 order: 1
 noticeTitle: Some results in the notebooks are wrong
 noticeText: They are kept as submitted. The corrections are under “What I would change”.
@@ -21,6 +20,8 @@ The course supplied customer profiles, daily fund balances for August to October
 ## What I found
 
 Two groups gave the simplest useful picture. The elbow chart bends most sharply at two, and two groups are easy for a marketing team to act on.
+
+[chart: groups]
 
 | | Investment newbies | Established earners |
 | --- | --- | --- |
@@ -59,3 +60,5 @@ I wrote that women and private-sector employees were more likely to buy. The inp
 ### Two groups was a choice, not a proof
 
 Ten clusters scored slightly higher than two, 0.308 against 0.292, and both scores are low. The groups overlap. They also mostly reflect who people are, not how they invest, because yes-or-no columns such as job and gender outweighed the transaction data. Next time I would group people by investing behavior first, then describe who they are.
+
+[chart: silhouette]
